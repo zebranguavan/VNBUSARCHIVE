@@ -70,8 +70,8 @@ export async function onRequest(context) {
   const requestUrl = new URL(request.url);
   const protocol = request.headers.get('x-forwarded-proto') || 'https';
   let host = request.headers.get('host') || requestUrl.host;
-  if (host === 'vnbusarchive.io.vn') {
-    host = 'www.vnbusarchive.io.vn';
+  if (host === 'minhnhatdev.site') {
+    host = 'www.minhnhatdev.site';
   }
   const baseUrl = `${protocol}://${host}`;
 

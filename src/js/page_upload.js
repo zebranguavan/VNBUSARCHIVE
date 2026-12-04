@@ -1315,7 +1315,7 @@ Object.assign(window.app, {
                         } else if (mode === 'basic') {
                             descEl.innerHTML = 'Có dấu chìm tên tài khoản và thanh dấu chìm tiêu chuẩn phía dưới.';
                         } else if (mode === 'advanced') {
-                            descEl.innerHTML = 'Có dấu chìm tên tài khoản và thanh dấu chìm tiêu chuẩn phía dưới cùng công nghệ "Blind watermark" (<a href="https://www.vnbusarchive.io.vn/help/1527674609951047761" target="_blank" class="text-black font-bold underline">tìm hiểu thêm</a>).' +
+                            descEl.innerHTML = 'Có dấu chìm tên tài khoản và thanh dấu chìm tiêu chuẩn phía dưới cùng công nghệ "Blind watermark" (<a href="https://www.minhnhatdev.site/help/1527674609951047761" target="_blank" class="text-black font-bold underline">tìm hiểu thêm</a>).' +
                                 '<div class="mt-2.5 p-2.5 rounded-lg bg-red-50 border border-red-500/80 flex items-start gap-2 text-[11px] font-bold text-red-700 leading-snug">' +
                                 '<i class="fa-solid fa-triangle-exclamation text-red-600 shrink-0 mt-0.5 text-xs"></i>' +
                                 '<span>Tính năng SẼ làm giảm chất lượng ảnh lên tới 10% so với thông thường, cân nhắc chỉ sử dụng khi bạn thấy thực sự cần thiết.</span>' +
@@ -2463,13 +2463,13 @@ Object.assign(window.app, {
                                 const fontFace = 'Montserrat, sans-serif';
                                 const textY = (barHeight / 2) + (fontSize * 0.35);
 
-                                // Chữ bên trái: VNBUSARCHIVE.io.vn
+                                // Chữ bên trái: minhnhatdev.site
                                 fCtx.textAlign = 'left';
                                 fCtx.font = `italic 900 ${fontSize}px ${fontFace}`;
-                                fCtx.fillText("VNBUSARCHIVE", padX, textY);
-                                const vnbusWidth = fCtx.measureText("VNBUSARCHIVE").width;
+                                fCtx.fillText("MINHNHATDEV", padX, textY);
+                                const vnbusWidth = fCtx.measureText("MINHNHATDEV").width;
                                 fCtx.font = `italic 700 ${fontSize * 0.8}px ${fontFace}`;
-                                fCtx.fillText(".io.vn", padX + vnbusWidth, textY);
+                                fCtx.fillText(".site", padX + vnbusWidth, textY);
 
                                 // Chữ bên phải: Bản quyền bởi [name] (dùng chung textY để thẳng tắp một hàng ngang)
                                 fCtx.textAlign = 'right';

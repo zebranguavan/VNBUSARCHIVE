@@ -1,13 +1,13 @@
 <div align="center">
   <h1>
-    <img src="https://www.vnbusarchive.io.vn/media/vnba.png" alt="VNBUSARCHIVE Logo" height="30" style="vertical-align: middle; margin-right: 10px;">
+    <img src="https://www.minhnhatdev.site/media/vnba.png" alt="VNBUSARCHIVE Logo" height="30" style="vertical-align: middle; margin-right: 10px;">
     <b><i>VNBUSARCHIVE</i></b>
   </h1>
 </div>
 
 **VNBUSARCHIVE** là dự án cộng đồng phi lợi nhuận, mã nguồn mở, do một nhóm học sinh – sinh viên yêu thích giao thông công cộng tại Việt Nam xây dựng. Dự án hướng tới việc lưu trữ hình ảnh và tư liệu lịch sử về các phương tiện xe buýt, xe khách qua từng thời kỳ.
 
-**Website chính thức:** [https://www.vnbusarchive.io.vn/](https://www.vnbusarchive.io.vn/)
+**Website chính thức:** [https://www.minhnhatdev.site/](https://www.minhnhatdev.site/)
 
 ---
 
@@ -33,7 +33,7 @@ VNBUSARCHIVE được xây dựng như một kho tư liệu hình ảnh mở cho
 Dự án luôn hoan nghênh các đóng góp về hình ảnh, thông tin phương tiện hoặc cải thiện mã nguồn từ cộng đồng.
 
 - **Quản trị viên:** Hoyuuna / nhanday
-- **Liên hệ:** [https://www.vnbusarchive.io.vn/contact](https://www.vnbusarchive.io.vn/contact) hoặc [lienhe@vnbusarchive.io.vn](mailto:lienhe@vnbusarchive.io.vn)
+- **Liên hệ:** [https://www.minhnhatdev.site/contact](https://www.minhnhatdev.site/contact) hoặc [lienhe@minhnhatdev.site](mailto:lienhe@minhnhatdev.site)
 
 ### Ủng hộ dự án
-https://www.vnbusarchive.io.vn/support-us
+https://www.minhnhatdev.site/support-us

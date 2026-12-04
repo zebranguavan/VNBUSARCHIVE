@@ -1118,7 +1118,7 @@ Object.assign(window.app, {
                     let desc = "";
                     let helpUrl = "";
                     if (type === 'vvcc') {
-                        helpUrl = 'https://www.vnbusarchive.io.vn/help/1537750814507008101';
+                        helpUrl = 'https://www.minhnhatdev.site/help/1537750814507008101';
                         desc = `Danh hiệu <b>VNBUSARCHIVE Verified Content Creator</b> được cấp cho các nhà sáng tạo nội dung sở hữu kênh truyền thông đạt chuẩn, có công lan tỏa hình ảnh giao thông công cộng đến với cộng đồng.<br><br><a href="${helpUrl}" target="_blank" class="text-black hover:underline font-bold text-[13px] inline-flex items-center">Tìm hiểu thêm về danh hiệu này</a>`;
                         if (link) {
                             app.ui.showAlert(desc, 
@@ -1143,7 +1143,7 @@ Object.assign(window.app, {
                             );
                         }
                     } else if (type === 'dev') {
-                        helpUrl = 'https://www.vnbusarchive.io.vn/help/1538729901798989934';
+                        helpUrl = 'https://www.minhnhatdev.site/help/1538729901798989934';
                         desc = `Danh hiệu <b>VNBUSARCHIVE Code Contributor</b> được cấp cho các lập trình viên đã có đóng góp Pull Request hợp lệ trên GitHub cho dự án.<br><br><a href="${helpUrl}" target="_blank" class="text-black hover:underline font-bold text-[13px] inline-flex items-center">Tìm hiểu thêm về danh hiệu này</a>`;
                         app.ui.showAlert(desc, 
                             null, 
@@ -1698,7 +1698,7 @@ closeCustomRolePrompt: () => {
                     if (path !== '/' && path.endsWith('/')) {
                         path = path.slice(0, -1);
                     }
-                    link.setAttribute('href', `https://www.vnbusarchive.io.vn${path}`);
+                    link.setAttribute('href', `https://www.minhnhatdev.site${path}`);
                 },
                 stripMarkdown: (md) => {
                     if (!md) return '';
@@ -2867,7 +2867,7 @@ cleanupState: () => {
                     const list = Array.isArray(items) ? items : [items];
                     list.forEach(item => {
                         if (item && typeof item === 'object' && item.url && typeof item.url === 'string') {
-                            if (item.url.startsWith('sandbox:') || item.url.startsWith('data:') || item.url === 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan') {
+                            if (item.url.startsWith('sandbox:') || item.url.startsWith('data:') || item.url === 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan') {
                                 item._isSandboxMissing = true;
                             }
                         }
@@ -2875,7 +2875,7 @@ cleanupState: () => {
                 },
                 getProxiedUrl: (url, filename = 'image.jpg', type = 'full') => {
                     if (!url) return '';
-                    if (typeof url === 'string' && (url.startsWith('data:') || url.startsWith('sandbox:') || url === 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan')) return '';
+                    if (typeof url === 'string' && (url.startsWith('data:') || url.startsWith('sandbox:') || url === 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan')) return '';
                     const safeName = filename.replace(/[^a-z0-9A-Z.-]/gi, '_');
                     if (url.includes('ik.imagekit.io')) {
                         let transformations = ['f-webp', 'q-auto'];
@@ -2887,7 +2887,7 @@ cleanupState: () => {
                         const separator = url.includes('?') ? '&' : '?';
                         return `${url}${separator}tr=${transformations.join(',')}`;
                     }
-                    if (url.includes('catbox.moe') || url.includes('postimg.cc') || url.includes('supabase.co') || url.includes('vnbusarchive.io.vn')) {
+                    if (url.includes('catbox.moe') || url.includes('postimg.cc') || url.includes('supabase.co') || url.includes('minhnhatdev.site')) {
                         return url;
                     }
                     return url;
@@ -3135,10 +3135,10 @@ cleanupState: () => {
                                 ctx.textAlign = 'left';
                                 const textY = height - barHeight / 2 + (fontSize * 0.35);
                                 ctx.font = `italic 900 ${fontSize}px ${fontFace}`;
-                                ctx.fillText("VNBUSARCHIVE", barHeight / 2, textY);
-                                const vnbusWidth = ctx.measureText("VNBUSARCHIVE").width;
+                                ctx.fillText("MINHNHATDEV", barHeight / 2, textY);
+                                const vnbusWidth = ctx.measureText("MINHNHATDEV").width;
                                 ctx.font = `italic 700 ${fontSize * 0.8}px ${fontFace}`;
-                                ctx.fillText(".io.vn", (barHeight / 2) + vnbusWidth, textY);
+                                ctx.fillText(".site", (barHeight / 2) + vnbusWidth, textY);
                                 ctx.textAlign = 'right';
                                 ctx.textBaseline = 'alphabetic'; 
                                 ctx.font = `700 ${fontSize}px ${fontFace}`;
@@ -4761,7 +4761,7 @@ cleanupState: () => {
                                                 </div>
                                             </div>
                                             <p style="font-size: 0.85rem; line-height: 1.65; margin: 0; color: #52525b;">
-                                                Vui lòng tải lại trang hoặc liên hệ: <a href="mailto:lienhe@vnbusarchive.io.vn" style="color: #09090b; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;">lienhe@vnbusarchive.io.vn</a> nếu bạn nghĩ đây là một sai lầm! Xin cảm ơn.
+                                                Vui lòng tải lại trang hoặc liên hệ: <a href="mailto:lienhe@minhnhatdev.site" style="color: #09090b; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;">lienhe@minhnhatdev.site</a> nếu bạn nghĩ đây là một sai lầm! Xin cảm ơn.
                                             </p>
                                         </div>
                                         <p style="font-size: 0.72rem; letter-spacing: 0.22em; color: #a1a1aa; text-transform: uppercase; font-weight: 600; margin: 0;">VNBUSARCHIVE Foundation</p>

@@ -3,7 +3,7 @@ function validateOriginAndReferer(request) {
     const referer = request.headers.get('referer') || '';
     const origin = request.headers.get('origin') || '';
     const host = request.headers.get('host') || '';
-    const isProduction = host.includes('vnbusarchive.io.vn');
+    const isProduction = host.includes('minhnhatdev.site');
     
     if (!isProduction) return true;
     if (!origin && !referer) return false;
@@ -12,7 +12,7 @@ function validateOriginAndReferer(request) {
         if (!str) return false;
         try {
             const u = new URL(str);
-            return u.hostname === 'vnbusarchive.io.vn' || u.hostname.endsWith('.vnbusarchive.io.vn');
+            return u.hostname === 'minhnhatdev.site' || u.hostname.endsWith('.minhnhatdev.site');
         } catch (e) {
             return false;
         }
@@ -104,7 +104,7 @@ export async function onRequest(context) {
 
         console.log(`[DEBUG] Dang goi API CF ImgBed de xoa: ${safeFileName}`);
 
-        const deleteUrl = `https://cdn.vnbusarchive.io.vn/api/manage/delete/${safeFileName}`;
+        const deleteUrl = `https://cdn.minhnhatdev.site/api/manage/delete/${safeFileName}`;
         
         const deleteResponse = await fetch(deleteUrl, {
             method: 'DELETE',

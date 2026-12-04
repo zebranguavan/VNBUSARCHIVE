@@ -3,7 +3,7 @@ function validateOriginAndReferer(request) {
     const referer = request.headers.get('referer') || '';
     const origin = request.headers.get('origin') || '';
     const host = request.headers.get('host') || '';
-    const isProduction = host.includes('vnbusarchive.io.vn');
+    const isProduction = host.includes('minhnhatdev.site');
     
     if (!isProduction) return true;
     if (!origin && !referer) return false;
@@ -12,7 +12,7 @@ function validateOriginAndReferer(request) {
         if (!str) return false;
         try {
             const u = new URL(str);
-            return u.hostname === 'vnbusarchive.io.vn' || u.hostname.endsWith('.vnbusarchive.io.vn');
+            return u.hostname === 'minhnhatdev.site' || u.hostname.endsWith('.minhnhatdev.site');
         } catch (e) {
             return false;
         }
@@ -44,8 +44,8 @@ export async function onRequestPost(context) {
         const makeClients = (baseUrl) => {
             const clientHeaders = {
                 Authorization: `Bearer ${token}`,
-                Origin: 'https://vnbusarchive.io.vn',
-                Referer: 'https://vnbusarchive.io.vn/',
+                Origin: 'https://minhnhatdev.site',
+                Referer: 'https://minhnhatdev.site/',
                 'x-vnba-source': 'pages-internal'
             };
             const userClient = createClient(baseUrl, env.SUPABASE_KEY, {
@@ -53,7 +53,7 @@ export async function onRequestPost(context) {
                 auth: { persistSession: false }
             });
             const adminClient = env.SUPABASE_SERVICE_ROLE_KEY
-                ? createClient(baseUrl, env.SUPABASE_SERVICE_ROLE_KEY, { global: { headers: { Origin: 'https://vnbusarchive.io.vn', Referer: 'https://vnbusarchive.io.vn/', 'x-vnba-source': 'pages-internal' } }, auth: { persistSession: false } })
+                ? createClient(baseUrl, env.SUPABASE_SERVICE_ROLE_KEY, { global: { headers: { Origin: 'https://minhnhatdev.site', Referer: 'https://minhnhatdev.site/', 'x-vnba-source': 'pages-internal' } }, auth: { persistSession: false } })
                 : userClient;
             return { userClient, adminClient };
         };

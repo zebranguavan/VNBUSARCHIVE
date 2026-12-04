@@ -27,7 +27,7 @@ export async function onRequestGet(context) {
 
     try {
         const sbOpts = {
-            global: { headers: { Origin: 'https://www.vnbusarchive.io.vn', Referer: 'https://www.vnbusarchive.io.vn/', 'User-Agent': 'Mozilla/5.0 (compatible; VNBUSARCHIVE-Pages/1.0)' } },
+            global: { headers: { Origin: 'https://www.minhnhatdev.site', Referer: 'https://www.minhnhatdev.site/', 'User-Agent': 'Mozilla/5.0 (compatible; VNBUSARCHIVE-Pages/1.0)' } },
             auth: { persistSession: false }
         };
         const sb = createClient(env.SUPABASE_URL, env.SUPABASE_KEY, sbOpts);

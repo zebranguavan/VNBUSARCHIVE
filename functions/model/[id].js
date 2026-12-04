@@ -7,7 +7,7 @@ export async function onRequest(context) {
     const indexReq = new Request(url.origin + '/', request);
     const response = await env.ASSETS.fetch(indexReq);
     
-    const canonicalUrl = `https://www.vnbusarchive.io.vn/model/${encodeURIComponent(modelId)}`;
+    const canonicalUrl = `https://www.minhnhatdev.site/model/${encodeURIComponent(modelId)}`;
     let title = `${modelId} | VNBUSARCHIVE`;
     let desc = `Xem các hình ảnh phương tiện thuộc dòng xe ${modelId} trên VNBUSARCHIVE.`;
     

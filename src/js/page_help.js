@@ -652,11 +652,11 @@ Object.assign(window.app, {
             app.contact.currentPreviewId = null;
             app.contact.currentOrigPreviewId = null;
             if (val === 'internal') {
-                if (photoUrlInput) photoUrlInput.placeholder = "Paste link ảnh vào đây (VD: vnbusarchive.io.vn/photo/123)";
+                if (photoUrlInput) photoUrlInput.placeholder = "Paste link ảnh vào đây (VD: minhnhatdev.site/photo/123)";
                 if (origWorkInput) origWorkInput.placeholder = "Link ảnh gốc, link bài đăng gốc của bạn...";
             } else {
                 if (photoUrlInput) photoUrlInput.placeholder = "Nhập link bài đăng/video vi phạm trên nền tảng bên ngoài (Facebook, TikTok...)";
-                if (origWorkInput) origWorkInput.placeholder = "Paste link ảnh trên VNBUSARCHIVE vào đây (VD: vnbusarchive.io.vn/photo/123)";
+                if (origWorkInput) origWorkInput.placeholder = "Paste link ảnh trên VNBUSARCHIVE vào đây (VD: minhnhatdev.site/photo/123)";
             }
         },
         onLinkInput: async () => {
@@ -913,7 +913,7 @@ Object.assign(window.app, {
                 userName: app.username || 'Khách (Chưa đăng nhập)',
                 photoId: (topic === 'copyright' || topic === 'appeal' || topic === 'report_violation' || topic === 'bad_photo' || topic === 'policy_violation' || topic === 'privacy') ? (!app.contact.isExternalLink ? app.contact.currentPreviewId : null) : null,
                 externalLink: (topic === 'copyright' || topic === 'appeal' || topic === 'report_violation' || topic === 'bad_photo' || topic === 'policy_violation' || topic === 'privacy') ? ((app.contact.isExternalLink || (topic === 'report_violation' && !app.contact.currentPreviewId)) ? document.getElementById('contact-photo-url').value.trim() : null) : null,
-                originalWork: (topic === 'copyright') ? (app.contact.isExternalLink && app.contact.currentOrigPreviewId ? `https://www.vnbusarchive.io.vn/photo/${app.contact.currentOrigPreviewId}` : (originalWork || null)) : null,
+                originalWork: (topic === 'copyright') ? (app.contact.isExternalLink && app.contact.currentOrigPreviewId ? `https://www.minhnhatdev.site/photo/${app.contact.currentOrigPreviewId}` : (originalWork || null)) : null,
                 legalName: (topic === 'copyright') ? (legalName || null) : null,
                 copyrightType: (topic === 'copyright') ? (document.getElementById('contact-copyright-type')?.value || 'internal') : null,
                 policyContent: (topic === 'policy_violation') ? document.getElementById('contact-policy-content').value.trim() : null,

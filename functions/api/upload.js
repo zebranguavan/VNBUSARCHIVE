@@ -3,7 +3,7 @@ function validateOriginAndReferer(request) {
     const referer = request.headers.get('referer') || '';
     const origin = request.headers.get('origin') || '';
     const host = request.headers.get('host') || '';
-    const isProduction = host.includes('vnbusarchive.io.vn');
+    const isProduction = host.includes('minhnhatdev.site');
     
     if (!isProduction) return true;
     if (!origin && !referer) return false;
@@ -12,7 +12,7 @@ function validateOriginAndReferer(request) {
         if (!str) return false;
         try {
             const u = new URL(str);
-            return u.hostname === 'vnbusarchive.io.vn' || u.hostname.endsWith('.vnbusarchive.io.vn');
+            return u.hostname === 'minhnhatdev.site' || u.hostname.endsWith('.minhnhatdev.site');
         } catch (e) {
             return false;
         }
@@ -176,7 +176,7 @@ export async function onRequest(context) {
 
         if (isAvatar) {
             console.log(`[DEBUG] Tiến hành tải Avatar lên CDN: ${fileName}`);
-            const uploadResult = await fetch('https://cdn.vnbusarchive.io.vn/upload', {
+            const uploadResult = await fetch('https://cdn.minhnhatdev.site/upload', {
                 method: 'POST',
                 headers: { 'Authorization': `Bearer ${env.CF_IMGBED_TOKEN}` },
                 body: newFormData
@@ -187,7 +187,7 @@ export async function onRequest(context) {
                 throw new Error(`Lỗi phản hồi từ CDN: ${JSON.stringify(uploadResult)}`);
             }
             let rawSrc = uploadResult[0].src;
-            finalOptimizedUrl = rawSrc.startsWith('/') ? `https://cdn.vnbusarchive.io.vn${rawSrc}` : rawSrc;
+            finalOptimizedUrl = rawSrc.startsWith('/') ? `https://cdn.minhnhatdev.site${rawSrc}` : rawSrc;
 
             let oldAvatarUrl = null;
             const { data: oldProfile } = await sbAdmin.from('profiles').select('avatar_url').eq('id', userId).single();
@@ -207,7 +207,7 @@ export async function onRequest(context) {
                     if (oldFileName) {
                         const safeFileName = encodeURIComponent(oldFileName);
                         console.log(`[DEBUG] Đang xóa avatar cũ khỏi CDN: ${safeFileName}`);
-                        await fetch(`https://cdn.vnbusarchive.io.vn/api/manage/delete/${safeFileName}`, {
+                        await fetch(`https://cdn.minhnhatdev.site/api/manage/delete/${safeFileName}`, {
                             method: 'DELETE',
                             headers: { 'Authorization': `Bearer ${env.CF_IMGBED_TOKEN}` }
                         }).catch(e => console.warn('[WARN] Lỗi mạng khi xóa avatar cũ:', e));
@@ -225,7 +225,7 @@ export async function onRequest(context) {
             return new Response(JSON.stringify({ success: true, url: finalOptimizedUrl }), { status: 200, headers: { 'Content-Type': 'application/json' }});
         } else {
             console.log(`[DEBUG] Tiến hành tải ảnh chờ duyệt trực tiếp lên CDN: ${fileName}`);
-            const uploadResult = await fetch('https://cdn.vnbusarchive.io.vn/upload', {
+            const uploadResult = await fetch('https://cdn.minhnhatdev.site/upload', {
                 method: 'POST',
                 headers: { 'Authorization': `Bearer ${env.CF_IMGBED_TOKEN}` },
                 body: newFormData
@@ -236,7 +236,7 @@ export async function onRequest(context) {
                 throw new Error(`Lỗi phản hồi từ CDN: ${JSON.stringify(uploadResult)}`);
             }
             let rawSrc = uploadResult[0].src;
-            finalOptimizedUrl = rawSrc.startsWith('/') ? `https://cdn.vnbusarchive.io.vn${rawSrc}` : rawSrc;
+            finalOptimizedUrl = rawSrc.startsWith('/') ? `https://cdn.minhnhatdev.site${rawSrc}` : rawSrc;
 
             const { error: vErr } = await sbAdmin
                 .from('vehicles')

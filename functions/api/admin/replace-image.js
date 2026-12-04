@@ -62,7 +62,7 @@ export async function onRequest(context) {
         const newFormData = new FormData();
         newFormData.append('file', file, fileName);
 
-        const uploadResult = await fetch('https://cdn.vnbusarchive.io.vn/upload', {
+        const uploadResult = await fetch('https://cdn.minhnhatdev.site/upload', {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${env.CF_IMGBED_TOKEN}` },
             body: newFormData
@@ -73,20 +73,20 @@ export async function onRequest(context) {
             throw new Error(`Lỗi phản hồi từ máy chủ lưu trữ ảnh: ${JSON.stringify(uploadResult)}`);
         }
         let rawSrc = uploadResult[0].src;
-        const finalUrl = rawSrc.startsWith('/') ? `https://cdn.vnbusarchive.io.vn${rawSrc}` : rawSrc;
+        const finalUrl = rawSrc.startsWith('/') ? `https://cdn.minhnhatdev.site${rawSrc}` : rawSrc;
 
         // Update photo DB
         const { error: updateErr } = await sbAdmin.from('photos').update({ url: finalUrl }).eq('id', photoId);
         if (updateErr) throw updateErr;
 
         // Delete old from CDN
-        if (oldUrl && oldUrl.includes('vnbusarchive.io.vn')) {
+        if (oldUrl && oldUrl.includes('minhnhatdev.site')) {
             try {
                 const oldUrlObj = new URL(oldUrl);
                 const oldFileName = oldUrlObj.pathname.split('/').pop();
                 if (oldFileName) {
                     const safeFileName = encodeURIComponent(oldFileName);
-                    await fetch(`https://cdn.vnbusarchive.io.vn/api/manage/delete/${safeFileName}`, {
+                    await fetch(`https://cdn.minhnhatdev.site/api/manage/delete/${safeFileName}`, {
                         method: 'DELETE',
                         headers: { 'Authorization': `Bearer ${env.CF_IMGBED_TOKEN}` }
                     }).catch(() => {});

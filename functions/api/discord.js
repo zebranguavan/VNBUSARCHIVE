@@ -4,7 +4,7 @@ function validateOriginAndReferer(request) {
     const referer = request.headers.get('referer') || '';
     const origin = request.headers.get('origin') || '';
     const host = request.headers.get('host') || '';
-    const isProduction = host.includes('vnbusarchive.io.vn');
+    const isProduction = host.includes('minhnhatdev.site');
     
     if (!isProduction) return true;
     if (!origin && !referer) return false;
@@ -13,7 +13,7 @@ function validateOriginAndReferer(request) {
         if (!str) return false;
         try {
             const u = new URL(str);
-            return u.hostname === 'vnbusarchive.io.vn' || u.hostname.endsWith('.vnbusarchive.io.vn');
+            return u.hostname === 'minhnhatdev.site' || u.hostname.endsWith('.minhnhatdev.site');
         } catch (e) {
             return false;
         }
@@ -111,7 +111,7 @@ const buildContactEmailHtml = ({ name, ticketId, supportType, message }) => {
 
                     <tr>
                         <td align="center" style="font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 13px; line-height: 1.6; color: #666666;">
-                            Bạn không thể trả lời email này, vui lòng liên hệ qua email <a href="mailto:lienhe@vnbusarchive.io.vn" style="color: #000000; text-decoration: underline; font-weight: 500;">lienhe@vnbusarchive.io.vn</a> để tiếp tục.
+                            Bạn không thể trả lời email này, vui lòng liên hệ qua email <a href="mailto:lienhe@minhnhatdev.site" style="color: #000000; text-decoration: underline; font-weight: 500;">lienhe@minhnhatdev.site</a> để tiếp tục.
                         </td>
                     </tr>
 
@@ -607,10 +607,10 @@ async function handleContactSubmit(request, env) {
     if (photoId) {
         if (String(photoId).startsWith('user:')) {
             const uName = String(photoId).replace('user:', '');
-            rawText += `**Hồ sơ User vi phạm \\***\nhttps://www.vnbusarchive.io.vn/user/${encodeURIComponent(uName)}\n\n`;
+            rawText += `**Hồ sơ User vi phạm \\***\nhttps://www.minhnhatdev.site/user/${encodeURIComponent(uName)}\n\n`;
         } else {
             const titleStr = (topic === 'copyright' || topic === 'report_violation') ? 'Nội dung vi phạm \\*' : (topic === 'policy_violation' ? 'Tác phẩm trên VNBUSARCHIVE \\*' : 'Nội dung liên quan \\*');
-            rawText += `**${titleStr}**\nhttps://www.vnbusarchive.io.vn/photo/${photoId}\n\n`;
+            rawText += `**${titleStr}**\nhttps://www.minhnhatdev.site/photo/${photoId}\n\n`;
         }
     } else if (externalLink) {
         try {
@@ -691,10 +691,10 @@ async function handleContactSubmit(request, env) {
             if (photoId) {
                 if (String(photoId).startsWith('user:')) {
                     const uName = String(photoId).replace('user:', '');
-                    userMsg = `Hồ sơ User liên quan: https://www.vnbusarchive.io.vn/user/${encodeURIComponent(uName)}\n\n${userMsg}`;
+                    userMsg = `Hồ sơ User liên quan: https://www.minhnhatdev.site/user/${encodeURIComponent(uName)}\n\n${userMsg}`;
                 } else {
                     const titleStr = (topic === 'copyright' || topic === 'report_violation') ? 'Nội dung vi phạm' : 'Ảnh liên quan';
-                    userMsg = `${titleStr}: https://www.vnbusarchive.io.vn/photo/${photoId}\n\n${userMsg}`;
+                    userMsg = `${titleStr}: https://www.minhnhatdev.site/photo/${photoId}\n\n${userMsg}`;
                 }
             } else if (externalLink) {
                 const titleStr = (topic === 'copyright' || topic === 'report_violation') ? 'Nội dung vi phạm' : 'Link liên quan';
@@ -716,7 +716,7 @@ async function handleContactSubmit(request, env) {
             });
 
             resendPromise = resend.emails.send({
-                from: 'VNBUSARCHIVE <noreply@vnbusarchive.io.vn>',
+                from: 'VNBUSARCHIVE <noreply@minhnhatdev.site>',
                 to: [contactInfo],
                 subject: `[Ticket #${ticketId}] Thông tin hỗ trợ của bạn đã được gửi - VNBUSARCHIVE`,
                 html: emailHtml

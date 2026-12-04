@@ -936,7 +936,7 @@ Object.assign(window.app, {
                             .select('id, license_plate, audit_date')
                             .eq('uploader_id', app.currentProfileId)
                             .eq('status', 'denied')
-                            .neq('url', 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan')
+                            .neq('url', 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan')
                             .not('audit_date', 'is', null)
                             .then(({ data, error }) => {
                                 const alertBox = document.getElementById('profile-pending-deletion-alert');
@@ -1150,7 +1150,7 @@ Object.assign(window.app, {
                             }
                         }
                         const proxyUrl = app.utils.getProxiedUrl(p.url, 'profile.jpg', 'thumb');
-                        if (p.url === 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan') {
+                        if (p.url === 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan') {
                             return `
                                 <div class="${cardStyleClasses}" onclick="app.views.loadDetail('${p.id}')">
                                     <div class="w-full h-full bg-gray-500 flex flex-col items-center justify-center p-2 text-center text-white select-none">
@@ -1619,7 +1619,7 @@ Object.assign(window.app, {
                         const discordBox = document.getElementById('denial-discord-box');
                         if (discordBox) discordBox.classList.remove('hidden');
                         // removed
-                        if (photo.audit_date && photo.url !== 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan') {
+                        if (photo.audit_date && photo.url !== 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan') {
                             const auditDate = new Date(photo.audit_date);
                             auditDate.setDate(auditDate.getDate() + 7);
                             const dateStr = auditDate.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -1776,7 +1776,7 @@ Object.assign(window.app, {
                     const wrapper2 = imgEl.closest('.img-wrapper');
                     const errBox2 = wrapper2 ? wrapper2.querySelector('.img-error') : null;
                     const spinner2 = wrapper2 ? wrapper2.querySelector('.img-spinner') : null;
-                    if (photo.url === 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan') {
+                    if (photo.url === 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan') {
                         imgEl.style.display = 'none';
                         if (spinner2) spinner2.style.display = 'none';
                         if (errBox2) {
@@ -1813,7 +1813,7 @@ Object.assign(window.app, {
                                     <li>Báo cáo với bộ phận CSKH để kiểm tra</li>
                                     <li>Thử lại sau ít phút</li>
                                 </ul>
-                                <p class="text-xs text-gray-400 italic">Bạn có thể truy cập vào <a href="https://www.vnbusarchive.io.vn/help/1519976872316764260" class="text-blue-600 hover:underline font-medium">đây</a> để tìm hiểu thêm và tham khảo các cách khắc phục. Xin cảm ơn sự thấu hiểu của bạn!</p>
+                                <p class="text-xs text-gray-400 italic">Bạn có thể truy cập vào <a href="https://www.minhnhatdev.site/help/1519976872316764260" class="text-blue-600 hover:underline font-medium">đây</a> để tìm hiểu thêm và tham khảo các cách khắc phục. Xin cảm ơn sự thấu hiểu của bạn!</p>
                             `;
                             errBox2.classList.add('hidden');
                         }
@@ -2149,7 +2149,7 @@ Object.assign(window.app, {
                     const overlay = document.createElement('div');
                     overlay.className = 'history-guest-overlay text-xs font-semibold text-black dark:text-white leading-snug';
                     overlay.style.cssText = 'position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; padding: 6px 14px; text-align: center; z-index: 5;';
-                    overlay.innerHTML = `<span><a href="/auth" onclick="event.preventDefault(); app.utils.navigate('/auth');" class="underline font-bold">Đăng nhập</a> hoặc <a href="/auth" onclick="event.preventDefault(); app.utils.navigate('/auth');" class="underline font-bold">đăng ký</a> để xem toàn bộ thông tin nhé! <a href="https://www.vnbusarchive.io.vn/help/1576971938662842489" onclick="event.preventDefault(); app.utils.navigate('/help/1576971938662842489');" class="underline font-bold">Ủa tại sao??</a></span>`;
+                    overlay.innerHTML = `<span><a href="/auth" onclick="event.preventDefault(); app.utils.navigate('/auth');" class="underline font-bold">Đăng nhập</a> hoặc <a href="/auth" onclick="event.preventDefault(); app.utils.navigate('/auth');" class="underline font-bold">đăng ký</a> để xem toàn bộ thông tin nhé! <a href="https://www.minhnhatdev.site/help/1576971938662842489" onclick="event.preventDefault(); app.utils.navigate('/help/1576971938662842489');" class="underline font-bold">Ủa tại sao??</a></span>`;
                     const syncPos = () => {
                         if (!blurRow.isConnected) return;
                         const topPx = thead ? thead.offsetHeight : 0;

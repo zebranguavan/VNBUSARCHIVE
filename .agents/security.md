@@ -26,7 +26,7 @@ The CSP is defined in the root `csp.json` and emitted by `build-core.js` into `p
 
 ## 3. Preventing SSRF & Origin / Referer Bypass
 - **Rule (Cloudflare Functions):** Every file in the `functions/` directory (e.g., `functions/api/discord.js`, `functions/api/manager.js`, `functions/api/notify.js`) **MUST** verify the `Origin` or `Referer` headers.
-- If a request originates from a non-whitelisted source (e.g., outside of `vnbusarchive.io.vn`), the system must return a `403 Forbidden` status. This prevents hackers from forging API calls externally or via Postman/cURL without a valid token.
+- If a request originates from a non-whitelisted source (e.g., outside of `minhnhatdev.site`), the system must return a `403 Forbidden` status. This prevents hackers from forging API calls externally or via Postman/cURL without a valid token.
 - When triggering webhooks (e.g., Discord), any URL parameters provided by the user must be strictly validated to prevent Server-Side Request Forgery (SSRF).
 
 ## 4. IP Ban & Request Rate Limiting

@@ -36,7 +36,7 @@ export async function onRequest(context) {
     try {
         const rUrl = new URL(redirectTo);
         const host = request.headers.get('host') || '';
-        const ok = ['vnbusarchive.io.vn', 'www.vnbusarchive.io.vn'].includes(rUrl.hostname)
+        const ok = ['minhnhatdev.site', 'www.minhnhatdev.site'].includes(rUrl.hostname)
             || rUrl.hostname.endsWith('.pages.dev')
             || rUrl.hostname === 'localhost'
             || rUrl.hostname === host;

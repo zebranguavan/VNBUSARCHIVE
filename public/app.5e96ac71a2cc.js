@@ -1014,7 +1014,7 @@ Object.assign(window.app, {
                     let desc = "";
                     let helpUrl = "";
                     if (type === 'vvcc') {
-                        helpUrl = 'https://www.vnbusarchive.io.vn/help/1537750814507008101';
+                        helpUrl = 'https://www.minhnhatdev.site/help/1537750814507008101';
                         desc = `Danh hiệu <b>VNBUSARCHIVE Verified Content Creator</b> được cấp cho các nhà sáng tạo nội dung sở hữu kênh truyền thông đạt chuẩn, có công lan tỏa hình ảnh giao thông công cộng đến với cộng đồng.<br><br><a href="${helpUrl}" target="_blank" class="text-black hover:underline font-bold text-[13px] inline-flex items-center">Tìm hiểu thêm về danh hiệu này</a>`;
                         if (link) {
                             app.ui.showAlert(desc, 
@@ -1039,7 +1039,7 @@ Object.assign(window.app, {
                             );
                         }
                     } else if (type === 'dev') {
-                        helpUrl = 'https://www.vnbusarchive.io.vn/help/1538729901798989934';
+                        helpUrl = 'https://www.minhnhatdev.site/help/1538729901798989934';
                         desc = `Danh hiệu <b>VNBUSARCHIVE Code Contributor</b> được cấp cho các lập trình viên đã có đóng góp Pull Request hợp lệ trên GitHub cho dự án.<br><br><a href="${helpUrl}" target="_blank" class="text-black hover:underline font-bold text-[13px] inline-flex items-center">Tìm hiểu thêm về danh hiệu này</a>`;
                         app.ui.showAlert(desc, 
                             null, 
@@ -1604,7 +1604,7 @@ closeCustomRolePrompt: () => {
                     if (path !== '/' && path.endsWith('/')) {
                         path = path.slice(0, -1);
                     }
-                    link.setAttribute('href', `https://www.vnbusarchive.io.vn${path}`);
+                    link.setAttribute('href', `https://www.minhnhatdev.site${path}`);
                 },
                 stripMarkdown: (md) => {
                     if (!md) return '';
@@ -2640,7 +2640,7 @@ cleanupState: () => {
                     const list = Array.isArray(items) ? items : [items];
                     list.forEach(item => {
                         if (item && typeof item === 'object' && item.url && typeof item.url === 'string') {
-                            if (item.url.startsWith('sandbox:') || item.url.startsWith('data:') || item.url === 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan') {
+                            if (item.url.startsWith('sandbox:') || item.url.startsWith('data:') || item.url === 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan') {
                                 item._isSandboxMissing = true;
                             }
                         }
@@ -2648,7 +2648,7 @@ cleanupState: () => {
                 },
                 getProxiedUrl: (url, filename = 'image.jpg', type = 'full') => {
                     if (!url) return '';
-                    if (typeof url === 'string' && (url.startsWith('data:') || url.startsWith('sandbox:') || url === 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan')) return '';
+                    if (typeof url === 'string' && (url.startsWith('data:') || url.startsWith('sandbox:') || url === 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan')) return '';
                     const safeName = filename.replace(/[^a-z0-9A-Z.-]/gi, '_');
                     if (url.includes('ik.imagekit.io')) {
                         let transformations = ['f-webp', 'q-auto'];
@@ -2660,7 +2660,7 @@ cleanupState: () => {
                         const separator = url.includes('?') ? '&' : '?';
                         return `${url}${separator}tr=${transformations.join(',')}`;
                     }
-                    if (url.includes('catbox.moe') || url.includes('postimg.cc') || url.includes('supabase.co') || url.includes('vnbusarchive.io.vn')) {
+                    if (url.includes('catbox.moe') || url.includes('postimg.cc') || url.includes('supabase.co') || url.includes('minhnhatdev.site')) {
                         return url;
                     }
                     return url;
@@ -2908,10 +2908,10 @@ cleanupState: () => {
                                 ctx.textAlign = 'left';
                                 const textY = height - barHeight / 2 + (fontSize * 0.35);
                                 ctx.font = `italic 900 ${fontSize}px ${fontFace}`;
-                                ctx.fillText("VNBUSARCHIVE", barHeight / 2, textY);
-                                const vnbusWidth = ctx.measureText("VNBUSARCHIVE").width;
+                                ctx.fillText("MINHNHATDEV", barHeight / 2, textY);
+                                const vnbusWidth = ctx.measureText("MINHNHATDEV").width;
                                 ctx.font = `italic 700 ${fontSize * 0.8}px ${fontFace}`;
-                                ctx.fillText(".io.vn", (barHeight / 2) + vnbusWidth, textY);
+                                ctx.fillText(".site", (barHeight / 2) + vnbusWidth, textY);
                                 ctx.textAlign = 'right';
                                 ctx.textBaseline = 'alphabetic'; 
                                 ctx.font = `700 ${fontSize}px ${fontFace}`;
@@ -4531,7 +4531,7 @@ cleanupState: () => {
                                                 </div>
                                             </div>
                                             <p style="font-size: 0.85rem; line-height: 1.65; margin: 0; color: #52525b;">
-                                                Vui lòng tải lại trang hoặc liên hệ: <a href="mailto:lienhe@vnbusarchive.io.vn" style="color: #09090b; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;">lienhe@vnbusarchive.io.vn</a> nếu bạn nghĩ đây là một sai lầm! Xin cảm ơn.
+                                                Vui lòng tải lại trang hoặc liên hệ: <a href="mailto:lienhe@minhnhatdev.site" style="color: #09090b; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;">lienhe@minhnhatdev.site</a> nếu bạn nghĩ đây là một sai lầm! Xin cảm ơn.
                                             </p>
                                         </div>
                                         <p style="font-size: 0.72rem; letter-spacing: 0.22em; color: #a1a1aa; text-transform: uppercase; font-weight: 600; margin: 0;">VNBUSARCHIVE Foundation</p>
@@ -4728,9 +4728,9 @@ Object.assign(window.app, {
                 openBrowserBtn.onclick = (e) => {
                     e.preventDefault();
                     if (window.AndroidBridge && typeof window.AndroidBridge.openExternalBrowser === 'function') {
-                        window.AndroidBridge.openExternalBrowser('https://www.vnbusarchive.io.vn/');
+                        window.AndroidBridge.openExternalBrowser('https://www.minhnhatdev.site/');
                     } else {
-                        window.open('https://www.vnbusarchive.io.vn/', '_blank');
+                        window.open('https://www.minhnhatdev.site/', '_blank');
                     }
                 };
             }
@@ -7976,7 +7976,7 @@ Object.assign(window.app, {
                             .select('id, license_plate, audit_date')
                             .eq('uploader_id', app.currentProfileId)
                             .eq('status', 'denied')
-                            .neq('url', 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan')
+                            .neq('url', 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan')
                             .not('audit_date', 'is', null)
                             .then(({ data, error }) => {
                                 const alertBox = document.getElementById('profile-pending-deletion-alert');
@@ -8190,7 +8190,7 @@ Object.assign(window.app, {
                             }
                         }
                         const proxyUrl = app.utils.getProxiedUrl(p.url, 'profile.jpg', 'thumb');
-                        if (p.url === 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan') {
+                        if (p.url === 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan') {
                             return `
                                 <div class="${cardStyleClasses}" onclick="app.views.loadDetail('${p.id}')">
                                     <div class="w-full h-full bg-gray-500 flex flex-col items-center justify-center p-2 text-center text-white select-none">
@@ -8659,7 +8659,7 @@ Object.assign(window.app, {
                         const discordBox = document.getElementById('denial-discord-box');
                         if (discordBox) discordBox.classList.remove('hidden');
                         // removed
-                        if (photo.audit_date && photo.url !== 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan') {
+                        if (photo.audit_date && photo.url !== 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan') {
                             const auditDate = new Date(photo.audit_date);
                             auditDate.setDate(auditDate.getDate() + 7);
                             const dateStr = auditDate.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -8816,7 +8816,7 @@ Object.assign(window.app, {
                     const wrapper2 = imgEl.closest('.img-wrapper');
                     const errBox2 = wrapper2 ? wrapper2.querySelector('.img-error') : null;
                     const spinner2 = wrapper2 ? wrapper2.querySelector('.img-spinner') : null;
-                    if (photo.url === 'https://cdn.vnbusarchive.io.vn/file/daonguyenthanhnhan') {
+                    if (photo.url === 'https://cdn.minhnhatdev.site/file/daonguyenthanhnhan') {
                         imgEl.style.display = 'none';
                         if (spinner2) spinner2.style.display = 'none';
                         if (errBox2) {
@@ -8853,7 +8853,7 @@ Object.assign(window.app, {
                                     <li>Báo cáo với bộ phận CSKH để kiểm tra</li>
                                     <li>Thử lại sau ít phút</li>
                                 </ul>
-                                <p class="text-xs text-gray-400 italic">Bạn có thể truy cập vào <a href="https://www.vnbusarchive.io.vn/help/1519976872316764260" class="text-blue-600 hover:underline font-medium">đây</a> để tìm hiểu thêm và tham khảo các cách khắc phục. Xin cảm ơn sự thấu hiểu của bạn!</p>
+                                <p class="text-xs text-gray-400 italic">Bạn có thể truy cập vào <a href="https://www.minhnhatdev.site/help/1519976872316764260" class="text-blue-600 hover:underline font-medium">đây</a> để tìm hiểu thêm và tham khảo các cách khắc phục. Xin cảm ơn sự thấu hiểu của bạn!</p>
                             `;
                             errBox2.classList.add('hidden');
                         }
@@ -9199,7 +9199,7 @@ Object.assign(window.app, {
                     const overlay = document.createElement('div');
                     overlay.className = 'history-guest-overlay text-xs font-semibold text-black dark:text-white leading-snug';
                     overlay.style.cssText = 'position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; padding: 6px 14px; text-align: center; z-index: 5;';
-                    overlay.innerHTML = `<span><a href="/auth" onclick="event.preventDefault(); app.utils.navigate('/auth');" class="underline font-bold">Đăng nhập</a> hoặc <a href="/auth" onclick="event.preventDefault(); app.utils.navigate('/auth');" class="underline font-bold">đăng ký</a> để xem toàn bộ thông tin nhé! <a href="https://www.vnbusarchive.io.vn/help/1576971938662842489" onclick="event.preventDefault(); app.utils.navigate('/help/1576971938662842489');" class="underline font-bold">Ủa tại sao??</a></span>`;
+                    overlay.innerHTML = `<span><a href="/auth" onclick="event.preventDefault(); app.utils.navigate('/auth');" class="underline font-bold">Đăng nhập</a> hoặc <a href="/auth" onclick="event.preventDefault(); app.utils.navigate('/auth');" class="underline font-bold">đăng ký</a> để xem toàn bộ thông tin nhé! <a href="https://www.minhnhatdev.site/help/1576971938662842489" onclick="event.preventDefault(); app.utils.navigate('/help/1576971938662842489');" class="underline font-bold">Ủa tại sao??</a></span>`;
                     const syncPos = () => {
                         if (!blurRow.isConnected) return;
                         const topPx = thead ? thead.offsetHeight : 0;
@@ -12196,11 +12196,11 @@ Object.assign(window.app, {
             app.contact.currentPreviewId = null;
             app.contact.currentOrigPreviewId = null;
             if (val === 'internal') {
-                if (photoUrlInput) photoUrlInput.placeholder = "Paste link ảnh vào đây (VD: vnbusarchive.io.vn/photo/123)";
+                if (photoUrlInput) photoUrlInput.placeholder = "Paste link ảnh vào đây (VD: minhnhatdev.site/photo/123)";
                 if (origWorkInput) origWorkInput.placeholder = "Link ảnh gốc, link bài đăng gốc của bạn...";
             } else {
                 if (photoUrlInput) photoUrlInput.placeholder = "Nhập link bài đăng/video vi phạm trên nền tảng bên ngoài (Facebook, TikTok...)";
-                if (origWorkInput) origWorkInput.placeholder = "Paste link ảnh trên VNBUSARCHIVE vào đây (VD: vnbusarchive.io.vn/photo/123)";
+                if (origWorkInput) origWorkInput.placeholder = "Paste link ảnh trên VNBUSARCHIVE vào đây (VD: minhnhatdev.site/photo/123)";
             }
         },
         onLinkInput: async () => {
@@ -12457,7 +12457,7 @@ Object.assign(window.app, {
                 userName: app.username || 'Khách (Chưa đăng nhập)',
                 photoId: (topic === 'copyright' || topic === 'appeal' || topic === 'report_violation' || topic === 'bad_photo' || topic === 'policy_violation' || topic === 'privacy') ? (!app.contact.isExternalLink ? app.contact.currentPreviewId : null) : null,
                 externalLink: (topic === 'copyright' || topic === 'appeal' || topic === 'report_violation' || topic === 'bad_photo' || topic === 'policy_violation' || topic === 'privacy') ? ((app.contact.isExternalLink || (topic === 'report_violation' && !app.contact.currentPreviewId)) ? document.getElementById('contact-photo-url').value.trim() : null) : null,
-                originalWork: (topic === 'copyright') ? (app.contact.isExternalLink && app.contact.currentOrigPreviewId ? `https://www.vnbusarchive.io.vn/photo/${app.contact.currentOrigPreviewId}` : (originalWork || null)) : null,
+                originalWork: (topic === 'copyright') ? (app.contact.isExternalLink && app.contact.currentOrigPreviewId ? `https://www.minhnhatdev.site/photo/${app.contact.currentOrigPreviewId}` : (originalWork || null)) : null,
                 legalName: (topic === 'copyright') ? (legalName || null) : null,
                 copyrightType: (topic === 'copyright') ? (document.getElementById('contact-copyright-type')?.value || 'internal') : null,
                 policyContent: (topic === 'policy_violation') ? document.getElementById('contact-policy-content').value.trim() : null,
@@ -18849,7 +18849,7 @@ Object.assign(window.app, {
                         } else if (mode === 'basic') {
                             descEl.innerHTML = 'Có dấu chìm tên tài khoản và thanh dấu chìm tiêu chuẩn phía dưới.';
                         } else if (mode === 'advanced') {
-                            descEl.innerHTML = 'Có dấu chìm tên tài khoản và thanh dấu chìm tiêu chuẩn phía dưới cùng công nghệ "Blind watermark" (<a href="https://www.vnbusarchive.io.vn/help/1527674609951047761" target="_blank" class="text-black font-bold underline">tìm hiểu thêm</a>).' +
+                            descEl.innerHTML = 'Có dấu chìm tên tài khoản và thanh dấu chìm tiêu chuẩn phía dưới cùng công nghệ "Blind watermark" (<a href="https://www.minhnhatdev.site/help/1527674609951047761" target="_blank" class="text-black font-bold underline">tìm hiểu thêm</a>).' +
                                 '<div class="mt-2.5 p-2.5 rounded-lg bg-red-50 border border-red-500/80 flex items-start gap-2 text-[11px] font-bold text-red-700 leading-snug">' +
                                 '<i class="fa-solid fa-triangle-exclamation text-red-600 shrink-0 mt-0.5 text-xs"></i>' +
                                 '<span>Tính năng SẼ làm giảm chất lượng ảnh lên tới 10% so với thông thường, cân nhắc chỉ sử dụng khi bạn thấy thực sự cần thiết.</span>' +
@@ -19969,13 +19969,13 @@ Object.assign(window.app, {
                                 const fontFace = 'Montserrat, sans-serif';
                                 const textY = (barHeight / 2) + (fontSize * 0.35);
 
-                                // Chữ bên trái: VNBUSARCHIVE.io.vn
+                                // Chữ bên trái: minhnhatdev.site
                                 fCtx.textAlign = 'left';
                                 fCtx.font = `italic 900 ${fontSize}px ${fontFace}`;
-                                fCtx.fillText("VNBUSARCHIVE", padX, textY);
-                                const vnbusWidth = fCtx.measureText("VNBUSARCHIVE").width;
+                                fCtx.fillText("MINHNHATDEV", padX, textY);
+                                const vnbusWidth = fCtx.measureText("MINHNHATDEV").width;
                                 fCtx.font = `italic 700 ${fontSize * 0.8}px ${fontFace}`;
-                                fCtx.fillText(".io.vn", padX + vnbusWidth, textY);
+                                fCtx.fillText(".site", padX + vnbusWidth, textY);
 
                                 // Chữ bên phải: Bản quyền bởi [name] (dùng chung textY để thẳng tắp một hàng ngang)
                                 fCtx.textAlign = 'right';
@@ -22251,7 +22251,7 @@ Object.assign(window.app, {
                         const hoursSinceUpload = (Date.now() - uploadedTime) / (1000 * 60 * 60);
                         if (hoursSinceUpload < 24) {
                             const remainingHours = Math.ceil(24 - hoursSinceUpload);
-                            return app.ui.showAlert(`Ảnh này mới được đăng tải. Bạn chỉ có thể xóa hoặc yêu cầu xóa ảnh sau khi đã trôi qua 24 giờ kể từ lúc đăng (Vui lòng quay lại sau khoảng ${remainingHours} tiếng nữa). <a href="https://www.vnbusarchive.io.vn/help/1575389370343620640" target="_blank" rel="noopener noreferrer" class="underline font-bold">Tại saooo???</a>`);
+                            return app.ui.showAlert(`Ảnh này mới được đăng tải. Bạn chỉ có thể xóa hoặc yêu cầu xóa ảnh sau khi đã trôi qua 24 giờ kể từ lúc đăng (Vui lòng quay lại sau khoảng ${remainingHours} tiếng nữa). <a href="https://www.minhnhatdev.site/help/1575389370343620640" target="_blank" rel="noopener noreferrer" class="underline font-bold">Tại saooo???</a>`);
                         }
                     }
 

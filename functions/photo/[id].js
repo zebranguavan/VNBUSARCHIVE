@@ -8,10 +8,10 @@ export async function onRequest(context) {
     
     if (!response.ok) return response;
     
-    const canonicalUrl = `https://www.vnbusarchive.io.vn/photo/${encodeURIComponent(photoId)}`;
+    const canonicalUrl = `https://www.minhnhatdev.site/photo/${encodeURIComponent(photoId)}`;
     let title = `Ảnh xe | VNBUSARCHIVE`;
     let desc = `Xem ảnh xe buýt/xe khách trên VNBUSARCHIVE - Dự án lưu trữ ảnh xe buýt phi lợi nhuận.`;
-    let imageUrl = 'https://www.vnbusarchive.io.vn/img/banner.jpg';
+    let imageUrl = 'https://www.minhnhatdev.site/img/banner.jpg';
     
     if (env.SUPABASE_URL && env.SUPABASE_KEY) {
         const query = new URLSearchParams({
@@ -26,7 +26,7 @@ export async function onRequest(context) {
                     'apikey': env.SUPABASE_KEY,
                     'Authorization': `Bearer ${env.SUPABASE_KEY}`,
                     'Accept': 'application/json',
-                    'Referer': 'https://www.vnbusarchive.io.vn/',
+                    'Referer': 'https://www.minhnhatdev.site/',
                     'x-vnba-source': 'pages-internal'
                 }
             });

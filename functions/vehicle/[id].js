@@ -8,10 +8,10 @@ export async function onRequest(context) {
     
     if (!response.ok) return response;
     
-    const canonicalUrl = `https://www.vnbusarchive.io.vn/vehicle/${encodeURIComponent(plate)}`;
+    const canonicalUrl = `https://www.minhnhatdev.site/vehicle/${encodeURIComponent(plate)}`;
     let title = `${plate} | VNBUSARCHIVE`;
     let desc = `Xem chi tiết phương tiện ${plate} trên VNBUSARCHIVE - Dự án lưu trữ ảnh xe buýt phi lợi nhuận.`;
-    let imageUrl = 'https://www.vnbusarchive.io.vn/img/banner.jpg';
+    let imageUrl = 'https://www.minhnhatdev.site/img/banner.jpg';
     
     if (env.SUPABASE_URL && env.SUPABASE_KEY) {
         try {
@@ -25,7 +25,7 @@ export async function onRequest(context) {
                     'apikey': env.SUPABASE_KEY,
                     'Authorization': `Bearer ${env.SUPABASE_KEY}`,
                     'Accept': 'application/json',
-                    'Referer': 'https://www.vnbusarchive.io.vn/',
+                    'Referer': 'https://www.minhnhatdev.site/',
                     'x-vnba-source': 'pages-internal'
                 }
             });
@@ -33,7 +33,7 @@ export async function onRequest(context) {
                 const vData = await vRes.json();
                 const mergedInto = vData && vData[0] ? vData[0].merged_into : null;
                 if (mergedInto && mergedInto !== plate) {
-                    return Response.redirect(`https://www.vnbusarchive.io.vn/vehicle/${encodeURIComponent(mergedInto)}`, 302);
+                    return Response.redirect(`https://www.minhnhatdev.site/vehicle/${encodeURIComponent(mergedInto)}`, 302);
                 }
             }
         } catch (e) {}
@@ -52,7 +52,7 @@ export async function onRequest(context) {
                     'apikey': env.SUPABASE_KEY,
                     'Authorization': `Bearer ${env.SUPABASE_KEY}`,
                     'Accept': 'application/json',
-                    'Referer': 'https://www.vnbusarchive.io.vn/',
+                    'Referer': 'https://www.minhnhatdev.site/',
                     'x-vnba-source': 'pages-internal'
                 }
             });

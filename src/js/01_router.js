@@ -18,9 +18,9 @@ Object.assign(window.app, {
                 openBrowserBtn.onclick = (e) => {
                     e.preventDefault();
                     if (window.AndroidBridge && typeof window.AndroidBridge.openExternalBrowser === 'function') {
-                        window.AndroidBridge.openExternalBrowser('https://www.vnbusarchive.io.vn/');
+                        window.AndroidBridge.openExternalBrowser('https://www.minhnhatdev.site/');
                     } else {
-                        window.open('https://www.vnbusarchive.io.vn/', '_blank');
+                        window.open('https://www.minhnhatdev.site/', '_blank');
                     }
                 };
             }

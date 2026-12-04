@@ -2,7 +2,7 @@ function validateOriginAndReferer(request) {
     const referer = request.headers.get('referer') || '';
     const origin = request.headers.get('origin') || '';
     const host = request.headers.get('host') || '';
-    const isProduction = host.includes('vnbusarchive.io.vn');
+    const isProduction = host.includes('minhnhatdev.site');
     
     if (!isProduction) return true;
     if (!origin && !referer) return false;
@@ -11,7 +11,7 @@ function validateOriginAndReferer(request) {
         if (!str) return false;
         try {
             const u = new URL(str);
-            return u.hostname === 'vnbusarchive.io.vn' || u.hostname.endsWith('.vnbusarchive.io.vn');
+            return u.hostname === 'minhnhatdev.site' || u.hostname.endsWith('.minhnhatdev.site');
         } catch (e) {
             return false;
         }
@@ -49,8 +49,8 @@ export async function onRequest(context) {
     targetUrl.search = reqUrl.search;
 
     const reqHeaders = new Headers(request.headers);
-    reqHeaders.set('Origin', 'https://vnbusarchive.io.vn');
-    reqHeaders.set('Referer', 'https://vnbusarchive.io.vn/');
+    reqHeaders.set('Origin', 'https://minhnhatdev.site');
+    reqHeaders.set('Referer', 'https://minhnhatdev.site/');
 
     const clientIp = (request.headers.get('CF-Connecting-IP') || request.headers.get('x-real-ip') || '').trim();
     if (clientIp) {
@@ -110,7 +110,7 @@ export async function onRequest(context) {
         try {
             response = await fetch(targetUrl.toString(), init);
         } catch (initialNetErr) {
-            // Nếu targetBase (api.vnbusarchive.io.vn) bị lỗi mạng/DNS thì failover sang workers.dev
+            // Nếu targetBase (api.minhnhatdev.site) bị lỗi mạng/DNS thì failover sang workers.dev
             if (targetBase !== fallbackBase) {
                 targetUrl = new URL(`/rest/v1/${subPath}`, fallbackBase);
                 targetUrl.search = reqUrl.search;

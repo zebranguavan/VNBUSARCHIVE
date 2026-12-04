@@ -17,7 +17,7 @@ export async function onRequest(context) {
     
     let title = `Hồ sơ người dùng | VNBUSARCHIVE`;
     let desc = `Xem trang cá nhân của thành viên trên VNBUSARCHIVE - Dự án lưu trữ ảnh xe buýt phi lợi nhuận.`;
-    let imageUrl = 'https://www.vnbusarchive.io.vn/img/banner.jpg';
+    let imageUrl = 'https://www.minhnhatdev.site/img/banner.jpg';
     
     try {
         const res = await fetch(`${env.SUPABASE_URL}/rest/v1/profiles?${query.toString()}`, {
@@ -25,7 +25,7 @@ export async function onRequest(context) {
                 'apikey': env.SUPABASE_KEY,
                 'Authorization': `Bearer ${env.SUPABASE_KEY}`,
                 'Accept': 'application/json',
-                'Referer': 'https://www.vnbusarchive.io.vn/',
+                'Referer': 'https://www.minhnhatdev.site/',
                 'x-vnba-source': 'pages-internal'
             }
         });
@@ -43,7 +43,7 @@ export async function onRequest(context) {
         }
     } catch (e) {}
     
-    const canonicalUrl = `https://www.vnbusarchive.io.vn/user/${encodeURIComponent(userId)}`;
+    const canonicalUrl = `https://www.minhnhatdev.site/user/${encodeURIComponent(userId)}`;
     return new HTMLRewriter()
         .on('title', { element(e) { e.setInnerContent(title); } })
         .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', canonicalUrl); } })

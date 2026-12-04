@@ -4,7 +4,7 @@ async function handleSendEmail(request, env, body) {
     if (!authHeader) return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { 'Content-Type': 'application/json' }});
 
     // Forward request trực tiếp tới Middleware (nơi quản lý Resend API & Database auth users)
-    const middlewareBase = env.SUPABASE_URL || 'https://api.vnbusarchive.io.vn';
+    const middlewareBase = env.SUPABASE_URL || 'https://api.minhnhatdev.site';
     const fallbackBase = 'https://vnbusarchive-middle-api.nghoanganhtuann.workers.dev';
 
     let targetEndpoints = [
@@ -22,7 +22,7 @@ async function handleSendEmail(request, env, body) {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': authHeader,
-                    'Origin': 'https://www.vnbusarchive.io.vn'
+                    'Origin': 'https://www.minhnhatdev.site'
                 },
                 body: JSON.stringify(body)
             });
@@ -126,14 +126,14 @@ function validateOriginAndReferer(request) {
     const referer = request.headers.get('referer') || '';
     const origin = request.headers.get('origin') || '';
     const host = request.headers.get('host') || '';
-    const isProduction = host.includes('vnbusarchive.io.vn');
+    const isProduction = host.includes('minhnhatdev.site');
     if (!isProduction) return true;
     if (!origin && !referer) return false;
     function checkDomain(str) {
         if (!str) return false;
         try {
             const u = new URL(str);
-            return u.hostname === 'vnbusarchive.io.vn' || u.hostname.endsWith('.vnbusarchive.io.vn');
+            return u.hostname === 'minhnhatdev.site' || u.hostname.endsWith('.minhnhatdev.site');
         } catch (e) {
             return false;
         }
