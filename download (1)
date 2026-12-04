@@ -1,0 +1,8 @@
+.vercel
+.env
+.env*.local
+node_modules
+.kilo
+update.py
+tailwind.exe
+/temp
